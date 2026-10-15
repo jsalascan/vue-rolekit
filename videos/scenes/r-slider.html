@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="2.4" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RSlider</p>
+      <h1 class="title">Desliza <span class="caja">el valor.</span></h1>
+      <p class="lead">Un pulgar o dos, marcas, burbuja con el valor y teclado.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Arrastra el volumen</li>
+        <li class="step"><span class="step__dot">2</span>Ajusta el rango</li>
+        <li class="step"><span class="step__dot">3</span>Con las flechas</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="width:460px;display:flex;flex-direction:column;gap:34px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ v: 30, r: [120, 640] }),
+      template: `
+        <RSlider v-model="s.v" label="Volumen" />
+        <RSlider v-model="s.r" :min="0" :max="1000" :step="10" label="Precio" :format="(n) => n + ' €'" />`,
+      script: [
+        [0.6, { move: '.rk-slider:first-child [role=slider]', dur: 0.8, step: 0 }],
+        [1.5, { drag: '.rk-slider:first-child .rk-slider__body', from: 0.3, to2: 0.82, dur: 1.2, press: true }],
+        [1.5, { to: null, move: '.rk-slider:first-child .rk-slider__body', atX: 0.82, dur: 1.2 }],
+        [3.3, { move: '.rk-slider:last-child [role=slider]:last-of-type', dur: 0.6, step: 1 }],
+        [4.0, { drag: '.rk-slider:last-child .rk-slider__body', from: 0.64, to2: 0.45, dur: 1.0, press: true }],
+        [4.0, { move: '.rk-slider:last-child .rk-slider__body', atX: 0.45, dur: 1.0 }],
+        [5.4, { focus: '.rk-slider:first-child [role=slider]' }],
+        [5.6, { key: 'ArrowRight', step: 2 }],
+        [6.1, { key: 'ArrowRight' }],
+        [6.6, { key: 'ArrowRight' }],
+      ],
+    })
+  </script>
+</body>
+</html>

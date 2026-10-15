@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-poster="2.4" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Navegación · RTabs</p>
+      <h1 class="title">Cambia <span class="caja">de vista.</span></h1>
+      <p class="lead">El indicador se desliza y cambia de ancho. Flechas, Inicio y Fin.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Pulsa Incidencias</li>
+        <li class="step"><span class="step__dot">2</span>Pull requests</li>
+        <li class="step"><span class="step__dot">3</span>Vuelve con Inicio</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="width: 620px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ t: 'code' }),
+      setup: () => ({ tabs: [
+        { value: 'code', label: 'Código', icon: 'file' },
+        { value: 'issues', label: 'Incidencias', icon: 'alert-circle', badge: 12 },
+        { value: 'prs', label: 'Pull requests', icon: 'git-commit', badge: 3 },
+        { value: 'settings', label: 'Ajustes', icon: 'settings' },
+      ] }),
+      template: `
+        <RTabs v-model="s.t" :tabs="tabs">
+          <template #code><p style="color:var(--rk-muted);margin:16px 0 0">src/ · tests/ · package.json</p></template>
+          <template #issues><p style="color:var(--rk-muted);margin:16px 0 0">12 abiertas · 3 con etiqueta «bug»</p></template>
+          <template #prs><p style="color:var(--rk-muted);margin:16px 0 0">3 esperando revisión</p></template>
+          <template #settings><p style="color:var(--rk-muted);margin:16px 0 0">Permisos y ramas protegidas</p></template>
+        </RTabs>`,
+      script: [
+        [0.7, { move: '[role=tab]:nth-of-type(2)', dur: 0.8, step: 0 }],
+        [1.6, { click: '[role=tab]:nth-of-type(2)' }],
+        [2.4, { move: '[role=tab]:nth-of-type(3)', dur: 0.5, step: 1 }],
+        [3.0, { click: '[role=tab]:nth-of-type(3)' }],
+        [3.9, { key: 'ArrowRight' }],
+        [4.8, { key: 'Home', step: 2 }],
+      ],
+    })
+  </script>
+</body>
+</html>

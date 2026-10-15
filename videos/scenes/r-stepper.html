@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="3.5" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Navegación · RStepper</p>
+      <h1 class="title">Paso <span class="caja">a paso.</span></h1>
+      <p class="lead">La línea se rellena al avanzar y los pasos hechos se pueden volver a pulsar.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Siguiente</li>
+        <li class="step"><span class="step__dot">2</span>Siguiente</li>
+        <li class="step"><span class="step__dot">3</span>Vuelve atrás</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="width: 760px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ step: 0 }),
+      setup: () => ({ steps: [
+        { title: 'Cuenta', description: 'Correo y contraseña' },
+        { title: 'Plan', description: 'Elige uno' },
+        { title: 'Pago', description: 'Tarjeta' },
+        { title: 'Listo' },
+      ] }),
+      template: `
+        <RStepper v-model="s.step" :steps="steps">
+          <template #default="{ step }"><div style="padding:26px 0 6px;color:var(--rk-muted)">Paso {{ s.step + 1 }}: {{ step.title }}</div></template>
+        </RStepper>
+        <div style="display:flex;justify-content:flex-end;gap:10px"><RButton id="back" variant="ghost" icon="arrow-left" @click="s.step--">Atrás</RButton><RButton id="next" icon-right="arrow-right" @click="s.step++">Siguiente</RButton></div>`,
+      script: [
+        [0.7, { move: '#next', dur: 0.8 }],
+        [1.5, { click: '#next', step: 0 }],
+        [2.4, { click: '#next', step: 1 }],
+        [3.3, { click: '#next' }],
+        [4.3, { move: '.rk-stepper__step:nth-child(2) .rk-stepper__btn', dur: 0.8, step: 2 }],
+        [5.2, { click: '.rk-stepper__step:nth-child(2) .rk-stepper__btn' }],
+      ],
+    })
+  </script>
+</body>
+</html>

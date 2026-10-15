@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-poster="2.6" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RSwitch</p>
+      <h1 class="title">Enciende, <span class="caja">apaga.</span></h1>
+      <p class="lead">Pulgar elástico, descripción y modo lista con el texto a la izquierda.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Activa el sonido</li>
+        <li class="step"><span class="step__dot">2</span>Desactiva el resumen</li>
+        <li class="step"><span class="step__dot">3</span>Con teclado</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="width:440px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ a: true, b: false, c: true }),
+      template: `
+        <div class="rk-panel" style="position:static;padding:8px 20px;display:flex;flex-direction:column">
+          <div style="padding:14px 0;border-bottom:1px solid var(--rk-rule)"><RSwitch v-model="s.a" label="Notificaciones" description="Avisos en el escritorio" label-left /></div>
+          <div style="padding:14px 0;border-bottom:1px solid var(--rk-rule)"><RSwitch v-model="s.b" label="Sonido" description="Un pitido suave con cada aviso" label-left /></div>
+          <div style="padding:14px 0"><RSwitch v-model="s.c" label="Resumen semanal" description="Los lunes por la mañana" label-left /></div>
+        </div>`,
+      script: [
+        [0.7, { move: '.rk-panel > div:nth-child(2) [role=switch]', dur: 0.8, step: 0 }],
+        [1.6, { click: '.rk-panel > div:nth-child(2) [role=switch]' }],
+        [2.4, { move: '.rk-panel > div:nth-child(3) [role=switch]', dur: 0.6, step: 1 }],
+        [3.1, { click: '.rk-panel > div:nth-child(3) [role=switch]' }],
+        [4.2, { focus: '.rk-panel > div:nth-child(1) [role=switch]', step: 2 }],
+        [4.5, { key: ' ', target: '.rk-panel > div:nth-child(1) [role=switch]', set: (s) => { s.a = !s.a } }],
+        [5.6, { key: ' ', target: '.rk-panel > div:nth-child(1) [role=switch]', set: (s) => { s.a = !s.a } }],
+      ],
+    })
+  </script>
+</body>
+</html>

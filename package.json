@@ -1,0 +1,119 @@
+{
+  "name": "vue-rolekit",
+  "version": "2.0.1",
+  "type": "module",
+  "description": "53 componentes Vue 3 accesibles y tipados con estilo propio y tema claro y oscuro · 53 accessible, typed Vue 3 UI components: select, date picker, table, command palette, toast, tree, color picker and more.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-components",
+    "vue3-components",
+    "component-library",
+    "ui-library",
+    "ui-kit",
+    "ui-components",
+    "design-system",
+    "nuxt",
+    "ssr",
+    "typescript",
+    "accessibility",
+    "a11y",
+    "dark-mode",
+    "theming",
+    "css-variables",
+    "select",
+    "datepicker",
+    "date-picker",
+    "table",
+    "data-table",
+    "modal",
+    "dialog",
+    "drawer",
+    "toast",
+    "notifications",
+    "command-palette",
+    "dropdown",
+    "menu",
+    "tabs",
+    "slider",
+    "color-picker",
+    "file-upload",
+    "autocomplete",
+    "tree",
+    "carousel",
+    "tooltip",
+    "popover",
+    "form",
+    "vite"
+  ],
+  "author": {
+    "name": "Jose Antonio Salas",
+    "url": "https://github.com/jsalascan"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsalascan/vue-rolekit.git"
+  },
+  "homepage": "https://jsalascan.github.io/vue-rolekit/",
+  "bugs": {
+    "url": "https://github.com/jsalascan/vue-rolekit/issues"
+  },
+  "packageManager": "pnpm@11.1.2",
+  "main": "./dist/vue-rolekit.umd.cjs",
+  "module": "./dist/vue-rolekit.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/vue-rolekit.css",
+  "unpkg": "./dist/vue-rolekit.umd.cjs",
+  "jsdelivr": "./dist/vue-rolekit.umd.cjs",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue-rolekit.js",
+      "require": "./dist/vue-rolekit.umd.cjs"
+    },
+    "./dist/vue-rolekit.css": "./dist/vue-rolekit.css",
+    "./dist/fonts.css": "./dist/fonts.css",
+    "./style.css": "./dist/vue-rolekit.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -p tsconfig.json --noEmit && vite build --mode lib",
+    "build:site": "vue-tsc -p tsconfig.json --noEmit && vite-ssg build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@unhead/vue": "^2.1.17",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vite-plugin-dts": "^4.4.0",
+    "vite-ssg": "^28.3.0",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-router": "^5.2.0",
+    "vue-tsc": "^2.2.0"
+  }
+}
