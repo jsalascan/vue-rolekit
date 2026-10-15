@@ -1,0 +1,371 @@
+/* vue-rolekit 2 · tokens
+   Grafito y lima. Sin data-theme en <html> se sigue al sistema; data-theme="light|dark" lo fuerza.
+   Los valores oscuros van dos veces (atributo y media query) a propósito.
+   :where() deja la especificidad a cero: un `:root { --rk-accent: … }` de la app
+   sobrescribe el token en claro y en oscuro sin pelear con estos selectores. */
+:where(:root) {
+  color-scheme: light;
+  --rk-font-sans: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rk-font-display: 'Red Hat Display', 'Red Hat Text', system-ui, sans-serif;
+  --rk-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --rk-radius-sm: 8px;
+  --rk-radius: 12px;
+  --rk-radius-lg: 18px;
+  --rk-radius-pill: 999px;
+
+  --rk-h-sm: 32px;
+  --rk-h-md: 40px;
+  --rk-h-lg: 48px;
+
+  --rk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rk-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --rk-dur: 180ms;
+  --rk-dur-slow: 320ms;
+
+  --rk-bg: #f4f5ef;
+  --rk-surface: #ffffff;
+  --rk-surface-2: #ecede6;
+  --rk-surface-3: #dfe1d8;
+  --rk-fg: #0e0f13;
+  --rk-muted: #575c69;
+  --rk-rule: #dcded5;
+  --rk-subtle: #ecede6;
+  --rk-accent: #c6f432;
+  --rk-on-accent: #0e0f13;
+  --rk-accent-ink: #4b6a00;
+  --rk-focus: #4b6a00;
+  --rk-info: #2c56c9;
+  --rk-danger: #c0271d;
+  --rk-on-danger: #ffffff;
+  --rk-success: #1b6f3e;
+  --rk-warning: #8a5800;
+  --rk-overlay: rgb(14 15 19 / 0.45);
+  --rk-tooltip-bg: #0e0f13;
+  --rk-tooltip-fg: #ffffff;
+  --rk-shadow-sm: 0 1px 2px rgb(14 15 19 / 0.06);
+  --rk-shadow-pop: 0 18px 48px -18px rgb(14 15 19 / 0.32), 0 0 0 1px rgb(14 15 19 / 0.06);
+}
+
+:where(:root[data-theme='dark']) {
+  color-scheme: dark;
+  --rk-bg: #0e0f13;
+  --rk-surface: #16171d;
+  --rk-surface-2: #1e2028;
+  --rk-surface-3: #272a34;
+  --rk-fg: #eceef4;
+  --rk-muted: #9197a9;
+  --rk-rule: #262833;
+  --rk-subtle: #1e2028;
+  --rk-accent: #c6f432;
+  --rk-on-accent: #0e0f13;
+  --rk-accent-ink: #c6f432;
+  --rk-focus: #c6f432;
+  --rk-info: #93b3ff;
+  --rk-danger: #ff8a80;
+  --rk-on-danger: #0e0f13;
+  --rk-success: #6fe3a0;
+  --rk-warning: #f5c451;
+  --rk-overlay: rgb(5 6 8 / 0.66);
+  --rk-tooltip-bg: #272a34;
+  --rk-tooltip-fg: #ffffff;
+  --rk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --rk-shadow-pop: 0 24px 56px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme='light'])) {
+    color-scheme: dark;
+    --rk-bg: #0e0f13;
+    --rk-surface: #16171d;
+    --rk-surface-2: #1e2028;
+    --rk-surface-3: #272a34;
+    --rk-fg: #eceef4;
+    --rk-muted: #9197a9;
+    --rk-rule: #262833;
+    --rk-subtle: #1e2028;
+    --rk-accent: #c6f432;
+    --rk-on-accent: #0e0f13;
+    --rk-accent-ink: #c6f432;
+    --rk-focus: #c6f432;
+    --rk-info: #93b3ff;
+    --rk-danger: #ff8a80;
+    --rk-on-danger: #0e0f13;
+    --rk-success: #6fe3a0;
+    --rk-warning: #f5c451;
+    --rk-overlay: rgb(5 6 8 / 0.66);
+  --rk-tooltip-bg: #272a34;
+  --rk-tooltip-fg: #ffffff;
+    --rk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --rk-shadow-pop: 0 24px 56px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+}
+
+/* ───────────── Piezas compartidas ─────────────
+   Clases globales con prefijo rk- que usan varios componentes (campos, paneles
+   flotantes, opciones). Así cada componente no repite los mismos estilos. */
+
+.rk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Campo: label + control + ayuda/error */
+.rk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--rk-font-sans);
+}
+.rk-field__label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--rk-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rk-fg);
+}
+.rk-field__required {
+  color: var(--rk-danger);
+}
+.rk-field__hint,
+.rk-field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.rk-field__hint {
+  color: var(--rk-muted);
+}
+.rk-field__error {
+  color: var(--rk-danger);
+}
+
+/* Control: caja con borde que contiene input + prefijo/sufijo */
+.rk-control {
+  --_h: var(--rk-h-md);
+  --_px: 14px;
+  --_fs: 0.9375rem;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--_h);
+  padding: 0 var(--_px);
+  border: 1px solid var(--rk-rule);
+  border-radius: var(--rk-radius);
+  background: var(--rk-surface);
+  color: var(--rk-fg);
+  font-family: var(--rk-font-sans);
+  font-size: var(--_fs);
+  box-shadow: var(--rk-shadow-sm);
+  transition:
+    border-color var(--rk-dur) var(--rk-ease),
+    box-shadow var(--rk-dur) var(--rk-ease),
+    background-color var(--rk-dur) var(--rk-ease);
+}
+.rk-control--sm {
+  --_h: var(--rk-h-sm);
+  --_px: 10px;
+  --_fs: 0.875rem;
+  border-radius: var(--rk-radius-sm);
+}
+.rk-control--lg {
+  --_h: var(--rk-h-lg);
+  --_px: 16px;
+  --_fs: 1rem;
+}
+.rk-control:hover {
+  border-color: color-mix(in srgb, var(--rk-muted) 55%, var(--rk-rule));
+}
+.rk-control:focus-within,
+.rk-control.rk-control--open {
+  /* Doble clase: abierto gana a :hover aunque el foco esté dentro del panel. */
+  border-color: var(--rk-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rk-accent) 32%, transparent);
+}
+.rk-control--invalid,
+.rk-control--invalid:hover {
+  border-color: var(--rk-danger);
+}
+.rk-control--invalid:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rk-danger) 22%, transparent);
+}
+.rk-control--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: var(--rk-surface-2);
+}
+.rk-control__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: calc(var(--_h) - 2px);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+/* El anillo lo pinta la caja (.rk-control:focus-within); el input no lleva el suyo. */
+.rk-control__input:focus-visible {
+  outline: none;
+}
+.rk-control__input::placeholder {
+  color: var(--rk-muted);
+  opacity: 1;
+}
+.rk-control__input:disabled {
+  cursor: not-allowed;
+}
+textarea.rk-control__input {
+  height: auto;
+  padding: 10px 0;
+  line-height: 1.55;
+  resize: vertical;
+}
+.rk-control__affix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--rk-muted);
+}
+.rk-control__btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rk-radius-sm);
+  background: transparent;
+  color: var(--rk-muted);
+  cursor: pointer;
+  transition: background-color var(--rk-dur) var(--rk-ease), color var(--rk-dur) var(--rk-ease);
+}
+.rk-control__btn:hover {
+  background: var(--rk-surface-2);
+  color: var(--rk-fg);
+}
+.rk-control__btn:focus-visible {
+  outline: 2px solid var(--rk-focus);
+  outline-offset: 1px;
+}
+
+/* Panel flotante (select, menú, datepicker…) */
+.rk-panel {
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--rk-rule);
+  border-radius: var(--rk-radius);
+  background: var(--rk-surface);
+  color: var(--rk-fg);
+  font-family: var(--rk-font-sans);
+  box-shadow: var(--rk-shadow-pop);
+}
+.rk-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--rk-radius-sm);
+  font-size: 0.9375rem;
+  color: var(--rk-fg);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms var(--rk-ease);
+}
+.rk-option:has(.rk-option__label small) {
+  padding-block: 7px;
+}
+.rk-option__label small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--rk-muted);
+}
+.rk-option--highlighted {
+  background: var(--rk-surface-2);
+}
+.rk-option--selected {
+  font-weight: 600;
+}
+.rk-option--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.rk-option__icon {
+  display: inline-flex;
+  color: var(--rk-muted);
+}
+.rk-option__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rk-option__check {
+  color: var(--rk-accent-ink);
+}
+
+/* Transición de entrada de paneles: escala desde el origen y un poco de desplazamiento. */
+.rk-pop-enter-active {
+  transition:
+    opacity 160ms var(--rk-ease),
+    transform 220ms var(--rk-ease);
+}
+.rk-pop-leave-active {
+  transition:
+    opacity 120ms var(--rk-ease),
+    transform 120ms var(--rk-ease);
+}
+.rk-pop-enter-from,
+.rk-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+}
+
+@keyframes rk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rk-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-pop-enter-active,
+  .rk-pop-leave-active {
+    transition: opacity 120ms linear;
+  }
+  .rk-pop-enter-from,
+  .rk-pop-leave-to {
+    transform: none;
+  }
+}

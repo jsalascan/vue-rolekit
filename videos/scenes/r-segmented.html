@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-poster="2.2" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RSegmented</p>
+      <h1 class="title">Una <span class="caja">de tres.</span></h1>
+      <p class="lead">El fondo se desliza hasta la opción elegida. Las flechas también.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Pulsa Mes</li>
+        <li class="step"><span class="step__dot">2</span>Pulsa Año</li>
+        <li class="step"><span class="step__dot">3</span>Vuelve con las flechas</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="display:flex;flex-direction:column;align-items:center;gap:26px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ r: 'week', v: 'grid' }),
+      template: `
+        <RSegmented v-model="s.r" size="lg" aria-label="Periodo" :options="[{ value: 'day', label: 'Día' }, { value: 'week', label: 'Semana' }, { value: 'month', label: 'Mes' }, { value: 'year', label: 'Año' }]" />
+        <RSegmented v-model="s.v" aria-label="Vista" :options="[{ value: 'grid', label: 'Cuadrícula', icon: 'grid' }, { value: 'list', label: 'Lista', icon: 'list' }]" />`,
+      script: [
+        [0.7, { move: '[role=radio]:nth-child(4)', dur: 0.8, step: 0 }],
+        [1.6, { click: '[role=radio]:nth-child(4)' }],
+        [2.3, { move: '[role=radio]:nth-child(5)', dur: 0.5, step: 1 }],
+        [2.9, { click: '[role=radio]:nth-child(5)' }],
+        [3.8, { key: 'ArrowLeft', step: 2 }],
+        [4.5, { key: 'ArrowLeft' }],
+        [5.4, { move: '[role=radiogroup]:last-child [role=radio]:last-child', dur: 0.6 }],
+        [6.1, { click: '[role=radiogroup]:last-child [role=radio]:last-child' }],
+      ],
+    })
+  </script>
+</body>
+</html>

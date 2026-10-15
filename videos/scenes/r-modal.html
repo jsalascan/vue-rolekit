@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="2.8" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Feedback · RModal</p>
+      <h1 class="title">Confirma <span class="caja">con calma.</span></h1>
+      <p class="lead">El foco entra en el diálogo y vuelve al botón al cerrar. Esc cierra.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Abre el diálogo</li>
+        <li class="step"><span class="step__dot">2</span>Lee y decide</li>
+        <li class="step"><span class="step__dot">3</span>Confirma</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ open: false, gone: false }),
+      template: `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+          <RButton id="del" variant="danger" icon="trash" @click="s.open = true">Eliminar proyecto</RButton>
+          <span style="color:var(--rk-muted)">{{ s.gone ? 'Proyecto eliminado' : 'Proyecto Atlas · 128 archivos' }}</span>
+          <RModal v-model="s.open" title="¿Eliminar «Atlas»?" description="Se borrarán 128 archivos. No se puede deshacer." icon="trash" size="sm">
+            <template #footer="{ close }"><RButton variant="ghost" @click="close">Cancelar</RButton><RButton id="yes" variant="danger" @click="s.gone = true; close()">Eliminar</RButton></template>
+          </RModal>
+        </div>`,
+      script: [
+        [0.7, { move: '#del', dur: 0.8 }],
+        [1.5, { click: '#del', step: 0 }],
+        [3.0, { move: '.rk-modal__footer .rk-btn--ghost', dur: 0.7, step: 1 }],
+        [4.9, { move: '#yes', dur: 0.7, step: 2 }],
+        [5.8, { click: '#yes' }],
+      ],
+    })
+  </script>
+</body>
+</html>

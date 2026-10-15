@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-poster="3.2" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Navegación · RCommandPalette</p>
+      <h1 class="title"><span class="caja">⌘K</span> y listo.</h1>
+      <p class="lead">Búsqueda aproximada: «nvp» encuentra «Nuevo proyecto». Grupos y atajos.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Abre con ⌘K</li>
+        <li class="step"><span class="step__dot">2</span>Busca a medias</li>
+        <li class="step"><span class="step__dot">3</span>Elige con Enter</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ open: false, done: '' }),
+      setup: (s) => ({ items: [
+        { id: 'new', label: 'Nuevo proyecto', group: 'Acciones', icon: 'plus', shortcut: '⌘N', onSelect: () => (s.done = 'Proyecto creado') },
+        { id: 'inv', label: 'Invitar al equipo', group: 'Acciones', icon: 'users' },
+        { id: 'theme', label: 'Cambiar tema', group: 'Acciones', icon: 'moon' },
+        { id: 'btn', label: 'RButton', group: 'Componentes', icon: 'sparkles', description: 'Botón con variantes' },
+        { id: 'tbl', label: 'RTable', group: 'Componentes', icon: 'grid', description: 'Tabla ordenable' },
+        { id: 'tree', label: 'RTree', group: 'Componentes', icon: 'folder', description: 'Árbol desplegable' },
+      ] }),
+      template: `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+          <RButton icon="command" @click="s.open = true">Abrir paleta</RButton>
+          <span style="color:var(--rk-muted)">{{ s.done || 'o pulsa ⌘K en cualquier sitio' }}</span>
+          <RCommandPalette v-model="s.open" :items="items" placeholder="Busca una acción o componente…" />
+        </div>`,
+      script: [
+        [0.8, { key: 'k', meta: true, target: 'body', label: ['⌘', 'K'], set: (s) => { s.open = true }, step: 0 }],
+        [1.9, { type: 'nvp', into: '.rk-cmd__input', dur: 0.8, step: 1 }],
+        [3.6, { type: '', into: '.rk-cmd__input', dur: 0.1 }],
+        [3.8, { type: 'tabla', into: '.rk-cmd__input', dur: 0.7 }],
+        [5.0, { type: 'nvp', into: '.rk-cmd__input', dur: 0.4 }],
+        [6.0, { key: 'Enter', target: '.rk-cmd__input', step: 2 }],
+      ],
+    })
+  </script>
+</body>
+</html>
