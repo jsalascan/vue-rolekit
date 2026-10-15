@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="3" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RDatePicker</p>
+      <h1 class="title">Una fecha, <span class="caja">sin lío.</span></h1>
+      <p class="lead">Calendario propio con teclado, límites y botón «Hoy».</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Abre el calendario</li>
+        <li class="step"><span class="step__dot">2</span>Muévete con flechas</li>
+        <li class="step"><span class="step__dot">3</span>Elige el día</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage" style="align-items: flex-start; padding-top: 60px"><div id="app" style="width: 360px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ d: '2026-12-17' }),
+      template: `<RDatePicker v-model="s.d" label="Fecha de entrega" hint="Elige un día laborable." />`,
+      script: [
+        [0.7, { move: '.rk-datepicker__trigger', dur: 0.8 }],
+        [1.6, { click: '.rk-datepicker__trigger', step: 0 }],
+        [2.6, { key: 'ArrowRight', target: '.rk-datepicker__grid', step: 1 }],
+        [3.1, { key: 'ArrowDown', target: '.rk-datepicker__grid' }],
+        [3.6, { key: 'ArrowDown', target: '.rk-datepicker__grid' }],
+        [4.4, { move: '.rk-datepicker__nav button:last-child', dur: 0.6 }],
+        [5.1, { click: '.rk-datepicker__nav button:last-child' }],
+        [5.6, { move: () => document.querySelectorAll('.rk-datepicker__day')[25], dur: 0.6, step: 2 }],
+        [6.4, { click: () => document.querySelectorAll('.rk-datepicker__day')[25] }],
+      ],
+    })
+  </script>
+</body>
+</html>
