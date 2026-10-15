@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-poster="2.8" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RSelect</p>
+      <h1 class="title">Elige <span class="caja">rápido.</span></h1>
+      <p class="lead">Buscador, selección múltiple con chips y teclado completo.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Abre el desplegable</li>
+        <li class="step"><span class="step__dot">2</span>Filtra escribiendo</li>
+        <li class="step"><span class="step__dot">3</span>Elige con el teclado</li>
+        <li class="step"><span class="step__dot">4</span>Añade más con el ratón</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage" style="align-items: flex-start; padding-top: 70px"><div id="app" style="width: 380px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ value: ['vue'] }),
+      setup: () => ({
+        options: [
+          { value: 'vue', label: 'Vue', icon: 'sparkles', description: 'Framework progresivo' },
+          { value: 'vite', label: 'Vite', icon: 'zap', description: 'Bundler instantáneo' },
+          { value: 'vitest', label: 'Vitest', icon: 'check', description: 'Tests a la velocidad de Vite' },
+          { value: 'pinia', label: 'Pinia', icon: 'layers', description: 'Estado global' },
+          { value: 'router', label: 'Vue Router', icon: 'compass', description: 'Rutas' },
+          { value: 'nuxt', label: 'Nuxt', icon: 'globe', description: 'Full-stack' },
+        ],
+      }),
+      template: `<RSelect v-model="s.value" :options="options" label="Stack" hint="Puedes elegir varios" multiple searchable clearable placeholder="Elige herramientas" />`,
+      script: [
+        [0.8, { move: '[role=combobox]', dur: 0.8 }],
+        [1.7, { click: '[role=combobox]', step: 0 }],
+        [2.4, { type: 'vit', into: 'input[role=searchbox]', dur: 0.7, step: 1 }],
+        [3.6, { key: 'ArrowDown', step: 2 }],
+        [4.2, { key: 'Enter' }],
+        [4.9, { type: '', into: 'input[role=searchbox]', dur: 0.1 }],
+        [5.3, { move: '[role=option]:nth-child(4)', dur: 0.7, step: 3 }],
+        [6.1, { click: '[role=option]:nth-child(4)' }],
+        [6.7, { move: '[role=option]:nth-child(6)', dur: 0.5 }],
+        [7.3, { click: '[role=option]:nth-child(6)' }],
+        [8.0, { key: 'Escape' }],
+      ],
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-poster="6.5" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RInput</p>
+      <h1 class="title">Escribe <span class="caja">con red.</span></h1>
+      <p class="lead">Iconos, borrar con un clic, contraseña visible y errores con aria-invalid.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Escribe el correo</li>
+        <li class="step"><span class="step__dot">2</span>Valida al vuelo</li>
+        <li class="step"><span class="step__dot">3</span>Contraseña</li>
+        <li class="step"><span class="step__dot">4</span>Muéstrala</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="width:420px;display:flex;flex-direction:column;gap:20px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ email: '', pass: '' }),
+      setup: (s) => ({ err: () => (s.email && !/^\S+@\S+\.\S+$/.test(s.email) ? 'Escribe un correo válido' : '') }),
+      template: `
+        <RInput v-model="s.email" label="Correo" icon="mail" placeholder="tu@correo.com" clearable required :error="err()" hint="Nunca lo compartimos." />
+        <RInput v-model="s.pass" label="Contraseña" type="password" icon="lock" placeholder="Mínimo 8 caracteres" />`,
+      script: [
+        [0.7, { move: 'input[type=email], .rk-field:nth-child(1) input', dur: 0.8, step: 0 }],
+        [1.5, { click: '.rk-field:nth-child(1) input' }],
+        [1.7, { type: 'ana@', into: '.rk-field:nth-child(1) input', dur: 0.6, step: 1 }],
+        [2.8, { type: 'ana@equipo.dev', into: '.rk-field:nth-child(1) input', dur: 0.9 }],
+        [4.1, { move: '.rk-field:nth-child(2) input', dur: 0.6, step: 2 }],
+        [4.8, { click: '.rk-field:nth-child(2) input' }],
+        [5.0, { type: 'lima-grafito', into: '.rk-field:nth-child(2) input', dur: 1.0 }],
+        [6.3, { move: '.rk-field:nth-child(2) .rk-control__btn', dur: 0.6, step: 3 }],
+        [7.0, { click: '.rk-field:nth-child(2) .rk-control__btn' }],
+      ],
+    })
+  </script>
+</body>
+</html>

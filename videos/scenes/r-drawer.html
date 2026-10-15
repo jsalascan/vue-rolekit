@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="3" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Feedback · RDrawer</p>
+      <h1 class="title">Filtra <span class="caja">al lado.</span></h1>
+      <p class="lead">Panel lateral o inferior, flotando con esquinas de 22 px.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Abre los filtros</li>
+        <li class="step"><span class="step__dot">2</span>Ajusta</li>
+        <li class="step"><span class="step__dot">3</span>Aplica</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ open: false, sort: 'new', stock: true }),
+      template: `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+          <RButton id="f" icon="filter" @click="s.open = true">Filtros</RButton>
+          <RDrawer v-model="s.open" title="Filtros" description="Ajusta lo que ves en la lista.">
+            <div style="display:flex;flex-direction:column;gap:22px">
+              <RSegmented v-model="s.sort" block aria-label="Orden" :options="[{ value: 'new', label: 'Nuevos' }, { value: 'price', label: 'Precio' }, { value: 'top', label: 'Top' }]" />
+              <RSwitch v-model="s.stock" label="Solo con stock" description="Oculta lo agotado" label-left />
+            </div>
+            <template #footer="{ close }"><RButton variant="ghost" @click="close">Limpiar</RButton><RButton id="apply" @click="close">Aplicar</RButton></template>
+          </RDrawer>
+        </div>`,
+      script: [
+        [0.7, { move: '#f', dur: 0.8 }],
+        [1.5, { click: '#f', step: 0 }],
+        [2.6, { move: '.rk-drawer [role=radio]:nth-child(3)', dur: 0.7, step: 1 }],
+        [3.4, { click: '.rk-drawer [role=radio]:nth-child(3)' }],
+        [4.0, { move: '.rk-drawer [role=switch]', dur: 0.6 }],
+        [4.7, { click: '.rk-drawer [role=switch]' }],
+        [5.4, { move: '#apply', dur: 0.6, step: 2 }],
+        [6.2, { click: '#apply' }],
+      ],
+    })
+  </script>
+</body>
+</html>

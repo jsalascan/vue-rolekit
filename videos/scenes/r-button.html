@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="3" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Formulario · RButton</p>
+      <h1 class="title">Pulsa <span class="caja">y sigue.</span></h1>
+      <p class="lead">Seis variantes, tres tamaños e iconos. Al cargar conserva el ancho: nada salta.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Variantes por importancia</li>
+        <li class="step"><span class="step__dot">2</span>Pulsa guardar</li>
+        <li class="step"><span class="step__dot">3</span>Carga sin saltos</li>
+        <li class="step"><span class="step__dot">4</span>Hecho</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage"><div id="app" style="display:flex;flex-direction:column;align-items:center;gap:30px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ loading: false, saved: false }),
+      template: `
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <RButton>Primario</RButton><RButton variant="secondary">Secundario</RButton>
+          <RButton variant="outline">Contorno</RButton><RButton variant="ghost">Fantasma</RButton>
+          <RButton variant="danger" icon="trash">Eliminar</RButton>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <RButton size="sm" variant="secondary">Pequeño</RButton><RButton variant="secondary">Mediano</RButton><RButton size="lg" variant="secondary">Grande</RButton>
+        </div>
+        <RButton id="save" size="lg" :loading="s.loading" :icon="s.saved ? 'check' : 'upload'" @click="s.loading = true">{{ s.saved ? 'Guardado' : 'Guardar cambios' }}</RButton>`,
+      script: [
+        [0.6, { step: 0 }],
+        [1.2, { move: '#save', dur: 0.9, step: 1 }],
+        [2.3, { click: '#save', step: 2 }],
+        [4.4, { set: (s) => { s.loading = false; s.saved = true }, step: 3 }],
+        [5.4, { move: '.rk-btn--outline', dur: 0.7 }],
+        [6.2, { hover: '.rk-btn--outline' }],
+      ],
+    })
+  </script>
+</body>
+</html>

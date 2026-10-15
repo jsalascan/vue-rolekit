@@ -1,0 +1,191 @@
+/* Estilos base de la web de documentación (no forman parte de la librería).
+   Siguen al portfolio: grafito, lima, Red Hat y la misma curva de movimiento. */
+:root {
+  --margin: clamp(1.25rem, 3vw, 2.5rem);
+  --lado: max(var(--margin), calc((100vw - 1280px) / 2));
+  --code-bg: var(--rk-surface);
+  --tk-tag: #7dd3fc;
+  --tk-type: #c4a5ff;
+}
+:root[data-theme='light'] {
+  --tk-tag: #0d6e9c;
+  --tk-type: #6a3fc4;
+}
+
+html {
+  background: var(--rk-bg);
+  color: var(--rk-fg);
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--rk-bg);
+  color: var(--rk-fg);
+  font-family: var(--rk-font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms var(--rk-ease), color 300ms var(--rk-ease);
+}
+::selection {
+  background: var(--rk-accent);
+  color: var(--rk-on-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--rk-focus);
+  outline-offset: 3px;
+}
+code {
+  font-family: var(--rk-font-mono);
+  font-size: 0.88em;
+}
+
+/* Barra de scroll como el portfolio: fina, grafito y lima al pasar por encima. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rk-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rk-surface-3);
+  border: 2px solid var(--rk-bg);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rk-accent);
+}
+
+.enlace {
+  color: var(--rk-accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 150ms ease;
+}
+.enlace:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Palabra en caja lima, como «Mejorar.» en el portfolio. */
+.caja {
+  display: inline-block;
+  background: var(--rk-accent);
+  color: var(--rk-on-accent);
+  padding: 0 0.14em 0.04em;
+  line-height: 0.95;
+  border-radius: 0.12em;
+}
+
+/* Botón cuadrado del dock. */
+.dock-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--rk-fg);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--rk-ease);
+}
+.dock-btn:hover {
+  background: color-mix(in srgb, var(--rk-fg) 10%, transparent);
+  transform: translateY(-2px);
+}
+.dock-btn:active {
+  transform: scale(0.94);
+}
+.dock-btn--text {
+  width: auto;
+  padding: 0 12px;
+  font-family: var(--rk-font-mono);
+}
+
+/* Resaltado de código */
+.tk-c { color: var(--rk-muted); font-style: italic; }
+.tk-s { color: var(--rk-accent-ink); }
+.tk-p { color: var(--rk-muted); }
+.tk-t { color: var(--tk-tag); }
+.tk-a { color: var(--tk-type); }
+.tk-k { color: #ff8a80; }
+.tk-n { color: var(--rk-warning); }
+:root[data-theme='light'] .tk-k { color: #b3261e; }
+
+/* Ayudas para las demos */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.demo-muted {
+  margin: 0;
+  color: var(--rk-muted);
+  font-size: 0.9rem;
+}
+.demo-mono {
+  font-family: var(--rk-font-mono);
+  font-size: 0.8rem;
+  color: var(--rk-muted);
+}
+
+/* Ancla: chip discreto con icono de enlace que aparece al pasar por el título. */
+.anchor-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 10px;
+  border-radius: 8px;
+  background: var(--rk-surface-2);
+  color: var(--rk-muted);
+  vertical-align: middle;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms var(--rk-ease), transform 200ms var(--rk-ease), color 160ms var(--rk-ease), background-color 160ms var(--rk-ease);
+}
+:is(a:hover, a:focus-visible) > .anchor-chip {
+  opacity: 1;
+  transform: none;
+}
+.anchor-chip:hover,
+a:focus-visible > .anchor-chip {
+  background: var(--rk-accent);
+  color: var(--rk-on-accent);
+}
+.anchor-chip--lg {
+  width: 34px;
+  height: 34px;
+  margin-left: 14px;
+  border-radius: 10px;
+}

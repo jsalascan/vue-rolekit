@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-poster="4.5" data-width="1920" data-height="1080">
+    <div class="frame">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <aside class="side">
+      <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.0.0</span></div>
+      <p class="kicker">Datos · RTree</p>
+      <h1 class="title">Todo <span class="caja">en su rama.</span></h1>
+      <p class="lead">Despliega, selecciona en cascada y filtra. Con líneas guía.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__dot">1</span>Despliega</li>
+        <li class="step"><span class="step__dot">2</span>Marca una carpeta</li>
+        <li class="step"><span class="step__dot">3</span>Mixto al desmarcar</li>
+      </ol>
+    </aside>
+    <div class="stage-card"><div class="stage" style="align-items: flex-start; padding-top: 50px"><div id="app" style="width: 420px"></div></div></div>
+    <div class="progress"><i></i></div>
+    <div class="keys"></div>
+    <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    rkScene({
+      data: () => ({ sel: [], exp: ['p'] }),
+      setup: () => ({ nodes: [
+        { id: 'p', label: 'Proyectos', icon: 'folder', children: [
+          { id: 'p-ver', label: 'Ver', icon: 'eye' },
+          { id: 'p-edit', label: 'Editar', icon: 'edit' },
+          { id: 'p-del', label: 'Borrar', icon: 'trash' },
+        ] },
+        { id: 't', label: 'Equipo', icon: 'users', children: [
+          { id: 't-inv', label: 'Invitar', icon: 'plus' },
+          { id: 't-roles', label: 'Cambiar roles', icon: 'shield' },
+        ] },
+        { id: 'b', label: 'Facturación', icon: 'credit-card' },
+      ] }),
+      template: `<div class="rk-panel" style="position:static;padding:8px"><RTree :nodes="nodes" v-model="s.sel" v-model:expanded="s.exp" selection="checkbox" label="Permisos" /></div>`,
+      script: [
+        [0.7, { move: '[data-id=t] .rk-tree__toggle', dur: 0.8, step: 0 }],
+        [1.6, { click: '[data-id=t] .rk-tree__toggle' }],
+        [2.4, { move: '[data-id=p] .rk-tree__check', dur: 0.6, step: 1 }],
+        [3.1, { click: '[data-id=p] .rk-tree__check' }],
+        [3.9, { move: '[data-id=p-del] .rk-tree__check', dur: 0.6, step: 2 }],
+        [4.6, { click: '[data-id=p-del] .rk-tree__check' }],
+        [5.4, { move: '[data-id=b] .rk-tree__check', dur: 0.6 }],
+        [6.1, { click: '[data-id=b] .rk-tree__check' }],
+      ],
+    })
+  </script>
+</body>
+</html>
