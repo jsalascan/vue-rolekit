@@ -138,11 +138,17 @@ defineEmits<{ search: []; menu: [] }>()
   }
 }
 @media (max-width: 640px) {
+  /* En móvil la búsqueda es un botón de icono más, como GitHub y el tema. */
   .search {
-    flex: 0;
+    flex: none;
     width: 44px;
     padding: 0;
     justify-content: center;
+    background: transparent;
+    color: var(--rk-fg);
+  }
+  .search:hover {
+    background: color-mix(in srgb, var(--rk-fg) 10%, transparent);
   }
   .search__text,
   .search__kbd,

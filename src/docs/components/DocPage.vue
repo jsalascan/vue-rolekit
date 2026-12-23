@@ -76,18 +76,18 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <p class="doc__kicker">
           <span class="doc__kicker-icon"><RIcon :name="category?.icon ?? 'grid'" :size="14" /></span>
           {{ category?.name }}
+          <span v-if="item.isNew" class="new-tag doc__new">Nuevo en 2.0</span>
         </p>
         <h1 class="doc__title">
           <a :href="route.path" class="doc__title-link" :title="`Copiar enlace a ${item.label}`" @click.prevent="copyLink(undefined, item.label)">
             {{ item.label }}<span class="anchor-chip anchor-chip--lg" aria-hidden="true"><RIcon name="link" :size="16" /></span>
           </a>
-          <span v-if="item.isNew" class="doc__new">Nuevo en 2.0</span>
         </h1>
         <p class="doc__desc">{{ item.description }}</p>
         <div class="doc__tools">
           <CodeBlock :code="importLine" lang="ts" class="doc__import" />
-          <button type="button" class="doc__share" @click="copyLink(undefined, item.label)">
-            <RIcon name="link" :size="15" /> Copiar enlace
+          <button type="button" class="doc__share" aria-label="Copiar enlace a esta página" @click="copyLink(undefined, item.label)">
+            <RIcon name="link" :size="15" /> <span class="doc__share-text">Copiar enlace</span>
           </button>
         </div>
       </header>
@@ -216,29 +216,31 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   text-decoration: none;
 }
 .doc__new {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid color-mix(in srgb, var(--rk-accent-ink) 45%, transparent);
-  border-radius: var(--rk-radius-pill);
-  font-family: var(--rk-font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--rk-accent-ink);
+  margin-left: 6px;
+  padding: 4px 8px 3px;
+  font-size: 0.6875rem;
 }
-.doc__new::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--rk-accent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rk-accent-ink) 55%, transparent);
+
+/* Móvil: el enlace se queda junto al código como botón de icono. */
+@media (max-width: 640px) {
+  .doc__tools {
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .doc__import {
+    flex: 1;
+  }
+  .doc__share {
+    flex: none;
+    justify-content: center;
+    width: 48px;
+    height: auto;
+    padding: 0;
+    border-radius: var(--rk-radius-lg);
+  }
+  .doc__share-text {
+    display: none;
+  }
 }
 
 /* Índice lateral: solo en pantallas anchas, pegado al hacer scroll. */

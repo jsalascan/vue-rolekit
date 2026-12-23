@@ -15,7 +15,7 @@ import { categories } from './nav-data'
         <li v-for="item in cat.items" :key="item.id">
           <RouterLink :to="item.path" class="sidebar__link">
             {{ item.label.slice(1) }}
-            <span v-if="item.isNew" class="sidebar__new">nuevo</span>
+            <span v-if="item.isNew" class="new-tag sidebar__new">Nuevo</span>
           </RouterLink>
         </li>
       </ul>
@@ -77,17 +77,9 @@ import { categories } from './nav-data'
 }
 .sidebar__new {
   margin-left: auto;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--rk-accent) 22%, transparent);
-  color: var(--rk-accent-ink);
-  font-family: var(--rk-font-mono);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .router-link-exact-active .sidebar__new {
-  background: rgb(14 15 19 / 0.12);
-  color: var(--rk-on-accent);
+  background: var(--rk-on-accent);
+  color: var(--rk-accent);
 }
 </style>

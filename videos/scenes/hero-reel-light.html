@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1080" />
+  <link rel="stylesheet" href="../engine/fonts.css" />
+  <link rel="stylesheet" href="../assets/vue-rolekit.css" />
+  <link rel="stylesheet" href="../engine/stage.css" />
+  <style>
+    /* Reel cuadrado para el hero: lienzo lógico 720×720 ampliado ×1.5. */
+    html, body { width: 1080px; height: 1080px; }
+    #root { width: 1080px; height: 1080px; }
+    .frame { width: 720px; height: 720px; }
+    .bg-glow { right: -260px; top: -300px; }
+    .bar {
+      position: absolute; left: 32px; right: 32px; top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .count { position: relative; width: 80px; height: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #9197a9; }
+    .count span { position: absolute; right: 0; top: 0; opacity: 0; }
+    .count b { color: #eceef4; font-weight: 400; }
+    .segs { position: absolute; left: 32px; right: 32px; top: 70px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .segs i { display: block; height: 3px; border-radius: 3px; background: #1e2028; overflow: hidden; }
+    .segs i::after { content: ''; display: block; height: 100%; background: #c6f432; transform: scaleX(var(--p, 0)); transform-origin: left; }
+    .stage-card { left: 32px; right: 32px; top: 94px; bottom: 176px; border-radius: 26px; }
+    .stage { zoom: 1.2; padding: 24px; }
+    .titles { position: absolute; left: 36px; right: 36px; bottom: 34px; height: 120px; }
+    .t { position: absolute; left: 0; bottom: 0; opacity: 0; }
+    .t__kicker { margin: 0 0 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #9197a9; }
+    .t__name { margin: 0; font-family: 'Red Hat Display', sans-serif; font-weight: 900; font-size: 70px; line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; }
+    .t__name .caja { display: inline-block; background: #c6f432; color: #0e0f13; padding: 0 0.1em 0.04em; border-radius: 0.1em; }
+    /* Teclas al pie de la tarjeta, lejos del rótulo. */
+    .keys { top: auto; bottom: 196px; }
+    .progress { display: none; }
+    /* La paleta oscurece el escenario pero deja leer rótulo y contador. */
+    body > .rk-cmd-overlay { backdrop-filter: none !important; background: rgb(14 15 19 / 0.45) !important; }
+    /* Los toasts caen dentro de la tarjeta, sin tapar el rótulo. */
+    body .rk-toaster--bottom-center { bottom: 196px !important; }
+    /* El calendario abierto necesita más alto: esa escena va a menor escala. */
+    .stage:has(.rk-datepicker) { zoom: 0.95; }
+    .stage > #app { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  
+    /* Variante clara (generada por make-light.mjs). */
+    body { background: #f4f5ef; color: #0e0f13; }
+    .bg-grid { background-image: radial-gradient(circle at 1px 1px, rgb(14 15 19 / 0.12) 1px, transparent 0); }
+    .bg-glow { background: radial-gradient(circle, rgb(198 244 50 / 0.35), transparent 65%); }
+    .brand__ver { background: #ecede6; color: #575c69; }
+    .count { color: #575c69; }
+    .count b { color: #0e0f13; }
+    .segs i { background: #dfe1d8; }
+    .segs i::after { background: #0e0f13; }
+    .stage-card { background: #ffffff; border-color: rgb(14 15 19 / 0.08); box-shadow: 0 30px 70px -40px rgb(14 15 19 / 0.35); }
+    .stage-card::before { background-image: radial-gradient(circle at 1px 1px, rgb(14 15 19 / 0.08) 1px, transparent 0); }
+    .t__kicker { color: #575c69; }
+    .keycap { background: #ffffff; color: #0e0f13; border-color: rgb(14 15 19 / 0.14); box-shadow: 0 12px 30px rgb(14 15 19 / 0.18); }
+    body > .rk-cmd-overlay { background: rgb(244 245 239 / 0.55) !important; }
+  </style>
+  <script src="../assets/gsap.min.js"></script>
+  <script src="../assets/vue.global.prod.js"></script>
+  <script src="../assets/vue-rolekit.umd.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-poster="1.6" data-width="1080" data-height="1080">
+    <div class="frame">
+      <div class="bg-grid"></div>
+      <div class="bg-glow"></div>
+      <div class="bar">
+        <div class="brand"><span class="brand__mark">rk</span>rolekit<span class="brand__ver">v2.1.0</span></div>
+        <div class="count">
+          <span><b>01</b> / 06</span><span><b>02</b> / 06</span><span><b>03</b> / 06</span>
+          <span><b>04</b> / 06</span><span><b>05</b> / 06</span><span><b>06</b> / 06</span>
+        </div>
+      </div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="stage-card"><div class="stage"><div id="app"></div></div></div>
+      <div class="titles">
+        <div class="t"><p class="t__kicker">Formulario · búsqueda y chips</p><p class="t__name">R<span class="caja">Select</span></p></div>
+        <div class="t"><p class="t__kicker">Navegación · ⌘K</p><p class="t__name">RCommand<span class="caja">Palette</span></p></div>
+        <div class="t"><p class="t__kicker">Formulario · teclado completo</p><p class="t__name">RDate<span class="caja">Picker</span></p></div>
+        <div class="t"><p class="t__kicker">Feedback · promesas</p><p class="t__name">R<span class="caja">Toast</span></p></div>
+        <div class="t"><p class="t__kicker">Formulario · nuevo en 2.0</p><p class="t__name">RColor<span class="caja">Picker</span></p></div>
+        <div class="t"><p class="t__kicker">Formulario · con física</p><p class="t__name">R<span class="caja">Slider</span></p></div>
+      </div>
+      <div class="progress"><i></i></div>
+      <div class="keys"></div>
+      <div class="cursor"><div class="cursor__ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2.5 21 12.2l-7.4 1.6-3.7 6.9L4 2.5Z" fill="#fff" stroke="#0e0f13" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script src="../engine/director.js"></script>
+  <script>
+    const SEG = 3
+    rkScene({
+      theme: 'light',
+      base: 720,
+      noIntro: true,
+      cursorStart: { x: 900, y: 1000 },
+      data: () => ({ scene: 0, sel: ['vue'], pal: false, d: '2026-12-17', c: '#c6f432', r: 'week', v: 30 }),
+      setup: () => ({
+        opts: [
+          { value: 'vue', label: 'Vue', icon: 'sparkles' },
+          { value: 'vite', label: 'Vite', icon: 'zap' },
+          { value: 'vitest', label: 'Vitest', icon: 'check' },
+          { value: 'pinia', label: 'Pinia', icon: 'layers' },
+          { value: 'nuxt', label: 'Nuxt', icon: 'globe' },
+        ],
+        cmds: [
+          { id: 'new', label: 'Nuevo proyecto', group: 'Acciones', icon: 'plus', shortcut: '⌘N' },
+          { id: 'inv', label: 'Invitar al equipo', group: 'Acciones', icon: 'users' },
+          { id: 'theme', label: 'Cambiar tema', group: 'Acciones', icon: 'moon' },
+          { id: 'tbl', label: 'RTable', group: 'Componentes', icon: 'grid', description: 'Tabla ordenable' },
+          { id: 'tree', label: 'RTree', group: 'Componentes', icon: 'folder', description: 'Árbol' },
+        ],
+      }),
+      reset: (RK) => RK.useToast().clear(),
+      template: `
+        <div v-if="s.scene === 0" style="width: 340px; align-self: flex-start; margin-top: 10px">
+          <RSelect v-model="s.sel" :options="opts" label="Stack" multiple searchable placeholder="Elige herramientas" />
+        </div>
+        <div v-else-if="s.scene === 1" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <RButton icon="command" variant="secondary">Abrir paleta</RButton>
+          <span style="color:var(--rk-muted);font-size:14px">o pulsa ⌘K</span>
+          <RCommandPalette v-model="s.pal" :items="cmds" placeholder="Busca una acción…" />
+        </div>
+        <div v-else-if="s.scene === 2" style="width: 320px; align-self: flex-start; margin-top: 4px">
+          <RDatePicker v-model="s.d" label="Fecha de entrega" />
+        </div>
+        <div v-else-if="s.scene === 3" style="display:flex;gap:10px">
+          <RButton id="t1" icon="check">Guardar</RButton>
+          <RButton id="t2" variant="outline" icon="cloud-upload">Publicar</RButton>
+          <RToast position="bottom-center" />
+        </div>
+        <div v-else-if="s.scene === 4" style="display:flex;gap:26px;align-items:center">
+          <RColorPicker v-model="s.c" mode="inline" />
+          <div :style="{ width: '150px', height: '150px', borderRadius: '30px', background: s.c, display: 'grid', placeItems: 'center', font: '900 56px/1 var(--rk-font-display)', color: '#0e0f13', letterSpacing: '-0.05em', boxShadow: '0 24px 50px rgba(0,0,0,.4)' }">rk</div>
+        </div>
+        <div v-else style="width: 380px; display:flex; flex-direction:column; gap:30px; align-items:stretch">
+          <RSegmented v-model="s.r" block aria-label="Periodo" :options="[{ value: 'day', label: 'Día' }, { value: 'week', label: 'Semana' }, { value: 'month', label: 'Mes' }]" />
+          <RSlider v-model="s.v" label="Volumen" />
+        </div>`,
+      script: [
+        // 1 · RSelect
+        [0.3, { move: '[role=combobox]', dur: 0.5 }],
+        [0.8, { click: '[role=combobox]' }],
+        [1.2, { type: 'vit', into: 'input[role=searchbox]', dur: 0.4 }],
+        [1.8, { key: 'ArrowDown' }],
+        [2.1, { key: 'Enter' }],
+        [2.6, { key: 'Escape' }],
+        // 2 · RCommandPalette
+        [3.0, { set: (s) => { s.scene = 1 } }],
+        [3.4, { key: 'k', meta: true, target: 'body', label: ['⌘', 'K'], set: (s) => { s.pal = true } }],
+        [3.9, { type: 'nvp', into: '.rk-cmd__input', dur: 0.6 }],
+        [4.9, { type: 'tabla', into: '.rk-cmd__input', dur: 0.5 }],
+        [5.75, { set: (s) => { s.pal = false } }],
+        // 3 · RDatePicker
+        [6.0, { set: (s) => { s.scene = 2 } }],
+        [6.2, { move: '.rk-datepicker__trigger', dur: 0.5 }],
+        [6.7, { click: '.rk-datepicker__trigger' }],
+        [7.2, { key: 'ArrowRight', target: '.rk-datepicker__grid' }],
+        [7.5, { key: 'ArrowRight', target: '.rk-datepicker__grid' }],
+        [7.8, { key: 'ArrowDown', target: '.rk-datepicker__grid' }],
+        [8.3, { key: 'Enter', target: () => document.activeElement, set: () => document.activeElement.click() }],
+        // 4 · RToast
+        [9.0, { set: (s) => { s.scene = 3 } }],
+        [9.2, { move: '#t1', dur: 0.5 }],
+        [9.7, { click: '#t1', set: (s, RK) => RK.useToast().success('Cambios guardados', { duration: 0 }) }],
+        [10.2, { move: '#t2', dur: 0.4 }],
+        [10.6, { click: '#t2', set: (s, RK) => { s.tid = RK.useToast().loading('Publicando…', { duration: 0 }) } }],
+        [11.4, { set: (s, RK) => RK.useToast().update(s.tid, 'Publicado en producción', { variant: 'success', duration: 0 }) }],
+        [11.9, { set: (s, RK) => RK.useToast().clear() }],
+        // 5 · RColorPicker
+        [12.0, { set: (s) => { s.scene = 4 } }],
+        [12.2, { move: '.rk-color__swatch:nth-child(7)', dur: 0.5 }],
+        [12.7, { click: '.rk-color__swatch:nth-child(7)' }],
+        [13.1, { move: '.rk-color__hue', atX: 0.6, dur: 0.4 }],
+        [13.5, { drag: '.rk-color__hue', from: 0.6, to2: 0.88, dur: 0.8, press: true }],
+        [13.5, { move: '.rk-color__hue', atX: 0.88, dur: 0.8 }],
+        [14.4, { move: '.rk-color__area', atX: 0.5, dur: 0.3 }],
+        [14.6, { set: (s) => { s.c = '#c6f432' } }],
+        // 6 · RSlider + RSegmented
+        [15.0, { set: (s) => { s.scene = 5 } }],
+        [15.2, { move: '[role=radio]:nth-child(4)', dur: 0.5 }],
+        [15.7, { click: '[role=radio]:nth-child(4)' }],
+        [16.1, { move: '[role=slider]', dur: 0.4 }],
+        [16.5, { drag: '.rk-slider__body', from: 0.3, to2: 0.86, dur: 0.9, press: true }],
+        [16.5, { move: '.rk-slider__body', atX: 0.86, dur: 0.9 }],
+        [17.5, { to: { x: 900, y: 1000 }, dur: 0.5 }],
+      ],
+      timeline: (tl) => {
+        const titles = document.querySelectorAll('.t')
+        const counts = document.querySelectorAll('.count span')
+        const segs = document.querySelectorAll('.segs i')
+        for (let i = 0; i < 6; i++) {
+          const t0 = i * SEG
+          // Tarjeta: fundido corto en cada cambio (y al final, para que el bucle no salte).
+          tl.fromTo('.stage-card', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, t0)
+          tl.to('.stage-card', { opacity: 0, y: -6, duration: 0.22, ease: 'power2.in' }, t0 + SEG - 0.24)
+          tl.fromTo(titles[i], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, t0 + 0.08)
+          tl.to(titles[i], { opacity: 0, y: -14, duration: 0.25, ease: 'power2.in' }, t0 + SEG - 0.28)
+          tl.set(counts[i], { opacity: 1 }, t0)
+          tl.set(counts[i], { opacity: 0 }, t0 + SEG - 0.001)
+          tl.fromTo(segs[i], { '--p': 0 }, { '--p': 1, duration: SEG, ease: 'none' }, t0)
+          tl.set(segs[i], { '--p': 0 }, 17.999)
+        }
+      },
+    })
+  </script>
+</body>
+</html>

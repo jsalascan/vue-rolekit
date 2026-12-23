@@ -56,7 +56,7 @@ const code = {
       <RButton size="lg">Grande</RButton>
     </DocExample>
 
-    <DocExample title="Con iconos" description="Más de 50 iconos incluidos por nombre. Con icon-only el botón queda cuadrado: ponle aria-label." :code="code.icons">
+    <DocExample title="Con iconos" description="Más de 60 iconos incluidos por nombre. Con icon-only el botón queda cuadrado: ponle aria-label." :code="code.icons">
       <RButton icon="plus">Nuevo proyecto</RButton>
       <RButton variant="outline" icon-right="arrow-right">Continuar</RButton>
       <RButton variant="secondary" icon="download">Descargar</RButton>

@@ -75,7 +75,7 @@ const commands = computed<CommandItem[]>(() => [
   <RDrawer v-model="menuOpen" side="left" size="sm" title="Componentes">
     <DocsSidebar />
   </RDrawer>
-  <RCommandPalette v-model="searchOpen" :items="commands" placeholder="Busca un componente o una acción…" />
+  <RCommandPalette v-model="searchOpen" :items="commands" placeholder="Buscar componentes…" />
   <RToast />
   <RConfirmDialog />
 </template>
