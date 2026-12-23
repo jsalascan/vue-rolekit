@@ -37,7 +37,7 @@ const id = slugify(props.title)
       <div
         class="example__preview"
         :class="[`example__preview--${align}`, { 'example__preview--narrow': narrow }]"
-        :style="{ minHeight }"
+        :style="minHeight ? { '--min-h': minHeight } : undefined"
       >
         <div class="example__stage"><slot /></div>
       </div>
@@ -115,6 +115,25 @@ const id = slugify(props.title)
   background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--rk-muted) 22%, transparent) 1px, transparent 0);
   background-size: 18px 18px;
   background-color: var(--rk-bg);
+}
+.example__preview {
+  min-height: var(--min-h, 0px);
+  transition: min-height 320ms var(--rk-ease);
+}
+/* Móvil: la altura reservada para desplegables solo se aplica cuando hay uno
+   abierto; cerrado, el ejemplo no deja un hueco vacío. */
+@media (max-width: 640px) {
+  .example__preview {
+    min-height: 0;
+  }
+  .example__preview:has([aria-expanded='true'], .rk-panel) {
+    min-height: var(--min-h, 0px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .example__preview {
+    transition: none;
+  }
 }
 .example__preview--center {
   justify-content: center;

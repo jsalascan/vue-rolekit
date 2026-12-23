@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   RBadge,
@@ -9,6 +9,7 @@ import {
 } from '../../lib'
 import { categories, componentCount, navItems } from '../nav-data'
 import { usePageHead } from '../seo'
+import { version } from '../../../package.json'
 import CodeBlock from '../components/CodeBlock.vue'
 
 usePageHead(() => ({
@@ -26,7 +27,7 @@ usePageHead(() => ({
     programmingLanguage: ['TypeScript', 'Vue'],
     runtimePlatform: 'Vue 3',
     license: 'https://opensource.org/licenses/MIT',
-    version: '2.0.0',
+    version,
     image: 'https://jsalascan.github.io/vue-rolekit/og-image.png',
   },
 }))
@@ -47,11 +48,36 @@ async function copyInstall() {
 const base = import.meta.env.BASE_URL
 const reelEl = ref<HTMLVideoElement | null>(null)
 const playing = ref(false)
+// Hay una versión del reel por tema; al cambiar de tema sigue por el mismo segundo.
+const theme = ref<'dark' | 'light'>('dark')
+const reelName = computed(() => (theme.value === 'light' ? 'hero-reel-light' : 'hero-reel'))
+let themeObserver: MutationObserver | null = null
+watch(theme, async () => {
+  const v = reelEl.value
+  if (!v) return
+  const t = v.currentTime
+  const wasPlaying = !v.paused
+  await nextTick()
+  v.addEventListener(
+    'loadedmetadata',
+    () => {
+      v.currentTime = t
+      if (wasPlaying) v.play().catch(() => {})
+    },
+    { once: true }
+  )
+})
 onMounted(() => {
+  const root = document.documentElement
+  const read = () => (theme.value = root.dataset.theme === 'light' ? 'light' : 'dark')
+  read()
+  themeObserver = new MutationObserver(read)
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
   const v = reelEl.value
   if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   v.play().then(() => (playing.value = true)).catch(() => {})
 })
+onBeforeUnmount(() => themeObserver?.disconnect())
 function toggleReel() {
   const v = reelEl.value
   if (!v) return
@@ -89,7 +115,8 @@ const themeCode = `:root {
           <RIcon name="arrow-right" :size="14" />
         </RouterLink>
         <h1 id="hero-titulo" class="hero__title">
-          Componentes Vue <br />que <span class="caja">se notan.</span>
+          <span class="hero__line">Componentes Vue</span>
+          <span class="hero__line">que <span class="caja">se notan.</span></span>
         </h1>
         <p class="hero__lead">
           {{ componentCount }} componentes para Vue 3: accesibles, tipados y con un estilo propio en grafito y lima. Instala, importa y
@@ -106,7 +133,7 @@ const themeCode = `:root {
         <ul class="hero__facts">
           <li><strong>{{ componentCount }}</strong> componentes</li>
           <li><strong>0</strong> dependencias</li>
-          <li><strong>50+</strong> iconos</li>
+          <li><strong>60+</strong> iconos</li>
           <li><strong>AA</strong> contraste</li>
         </ul>
       </div>
@@ -116,8 +143,8 @@ const themeCode = `:root {
         <video
           ref="reelEl"
           class="reel__video"
-          :src="`${base}videos/hero-reel.mp4`"
-          :poster="`${base}videos/hero-reel.jpg`"
+          :src="`${base}videos/${reelName}.mp4`"
+          :poster="`${base}videos/${reelName}.jpg`"
           muted
           loop
           playsinline
@@ -135,8 +162,9 @@ const themeCode = `:root {
       <h2 id="comp-titulo" class="section__title">
         <span class="chip"><RIcon name="grid" :size="22" /></span> Componentes
       </h2>
+      <p class="comp-legend"><span class="comp-legend__dot" aria-hidden="true" /> nuevo en 2.0</p>
       <div class="cats">
-        <div v-for="cat in categories" :key="cat.name" class="cat">
+        <div v-for="cat in categories" :key="cat.name" class="cat" :class="{ 'cat--wide': cat.items.length <= 4 }">
           <div class="cat__head">
             <span class="chip chip--sm"><RIcon :name="cat.icon" :size="18" /></span>
             <h3 class="cat__name">{{ cat.name }}</h3>
@@ -146,7 +174,7 @@ const themeCode = `:root {
             <li v-for="item in cat.items" :key="item.id">
               <RouterLink :to="item.path" class="cat__link">
                 <span class="cat__label">{{ item.label }}</span>
-                <span v-if="item.isNew" class="cat__new">nuevo</span>
+                <span v-if="item.isNew" class="new-tag cat__new">Nuevo</span>
                 <span class="cat__desc">{{ item.description }}</span>
               </RouterLink>
             </li>
@@ -191,7 +219,8 @@ const themeCode = `:root {
   display: grid;
   gap: 48px;
   align-items: center;
-  padding: clamp(3rem, 7vw, 6rem) 0 var(--seccion);
+  /* Abajo no suma su propio hueco: la sección siguiente ya trae el suyo. */
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(0.5rem, 2vw, 1.5rem);
 }
 @media (min-width: 1060px) {
   .hero {
@@ -216,13 +245,22 @@ const themeCode = `:root {
 .hero__pill:hover {
   background: var(--rk-surface-3);
 }
+.hero__copy {
+  container-type: inline-size;
+}
+/* Dos líneas siempre: el tamaño sale del ancho de la columna para que
+   «Componentes Vue» quepa entero y «Vue» no se quede suelto. */
 .hero__title {
   margin: 0;
   font-family: var(--rk-font-display);
   font-weight: 900;
-  font-size: clamp(3rem, 1.6rem + 5.4vw, 6rem);
+  font-size: clamp(2.25rem, 12cqi, 6rem);
   line-height: 0.92;
   letter-spacing: -0.05em;
+}
+.hero__line {
+  display: block;
+  white-space: nowrap;
 }
 .hero__lead {
   max-width: 34ch;
@@ -289,7 +327,7 @@ const themeCode = `:root {
   margin: 0;
   border: 1px solid var(--rk-rule);
   border-radius: 24px;
-  background: #0e0f13;
+  background: var(--rk-bg);
   overflow: hidden;
   box-shadow: 0 40px 90px -50px rgb(0 0 0 / 0.7);
 }
@@ -309,10 +347,10 @@ const themeCode = `:root {
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgb(255 255 255 / 0.12);
+  border: 1px solid var(--rk-rule);
   border-radius: 50%;
-  background: rgb(22 23 29 / 0.85);
-  color: #eceef4;
+  background: color-mix(in srgb, var(--rk-surface) 88%, transparent);
+  color: var(--rk-fg);
   cursor: pointer;
   opacity: 0;
   transition: opacity 200ms var(--rk-ease), background-color 160ms var(--rk-ease);
@@ -322,7 +360,7 @@ const themeCode = `:root {
   opacity: 1;
 }
 .reel__toggle:hover {
-  background: #272a34;
+  background: var(--rk-surface-2);
 }
 @media (hover: none) {
   .reel__toggle {
@@ -388,14 +426,35 @@ const themeCode = `:root {
 }
 
 /* Categorías */
-/* Columnas tipo mampostería: las categorías cortas rellenan el hueco bajo las cortas. */
+.comp-legend {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: -12px 0 18px;
+  font-family: var(--rk-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rk-muted);
+}
+.comp-legend__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rk-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rk-accent-ink) 55%, transparent);
+}
+/* Rejilla: cada categoría ocupa media fila y reparte sus componentes en dos
+   columnas, así las filas quedan parejas. Las categorías cortas ocupan la fila entera. */
 .cats {
-  columns: 4 260px;
-  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cat--wide {
+  grid-column: 1 / -1;
 }
 .cat {
-  break-inside: avoid;
-  margin-bottom: 16px;
   padding: 20px;
   border: 1px solid color-mix(in srgb, var(--rk-fg) 6%, transparent);
   border-radius: 18px;
@@ -421,11 +480,59 @@ const themeCode = `:root {
   color: var(--rk-muted);
 }
 .cat__list {
-  display: flex;
-  flex-direction: column;
+  columns: 2;
+  column-gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.cat__list > li {
+  break-inside: avoid;
+}
+.cat--wide .cat__list {
+  columns: 3;
+}
+@media (max-width: 860px) {
+  .cats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Móvil: lista compacta de nombres a dos columnas; la descripción está en cada página. */
+@media (max-width: 560px) {
+  .cat {
+    padding: 16px;
+  }
+  .cat__list,
+  .cat--wide .cat__list {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .cat__desc {
+    display: none;
+  }
+  .cat__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .cat__label {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  /* En móvil la etiqueta «nuevo» se reduce a un punto lima (leyenda en el título). */
+  .cat__new {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--rk-accent-ink) 55%, transparent);
+  }
+  .comp-legend {
+    display: inline-flex;
+  }
 }
 .cat__link {
   display: grid;
@@ -446,14 +553,6 @@ const themeCode = `:root {
 }
 .cat__new {
   align-self: center;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--rk-accent);
-  color: var(--rk-on-accent);
-  font-family: var(--rk-font-mono);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .cat__desc {
   grid-column: 1 / -1;

@@ -2,6 +2,24 @@
 
 Todos los cambios relevantes de vue-rolekit. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [SemVer](https://semver.org/lang/es/).
 
+## [2.1.0] - 2026-12-23
+
+### Cambiado
+
+- `RCommandPalette` en móvil:
+  - Panel flotante con márgenes en lugar de pantalla completa: tocar fuera la cierra y el teclado no la tapa.
+  - Campo de 16 px, para que iOS no haga zoom.
+  - En pantallas táctiles se ocultan las pistas de teclado (Esc, atajos y Enter).
+- `RCommandPalette`: las filas con descripción tienen relleno vertical y el campo de búsqueda ya no se encoge cuando la lista es larga.
+
+### Documentación
+
+- Reel del hero en versión clara y oscura, según el tema.
+- Etiqueta «nuevo» unificada.
+- Lista de componentes en rejilla, y compacta en móvil.
+- Ejemplos sin huecos vacíos en móvil.
+- Título del hero siempre en dos líneas.
+
 ## [2.0.1] - 2026-12-17
 
 ### Cambiado
@@ -36,6 +54,7 @@ Todos los cambios relevantes de vue-rolekit. El formato sigue [Keep a Changelog]
 
 - Estética de documento técnico y modo oscuro automático.
 
+[2.1.0]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.0
 [2.0.1]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.0.1
 [2.0.0]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.0.0
 [1.0.3]: https://github.com/jsalascan/vue-rolekit/releases/tag/v1.0.3

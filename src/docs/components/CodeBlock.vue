@@ -77,12 +77,21 @@ async function copy() {
 }
 .code__pre {
   margin: 0;
-  padding: 18px 20px;
+  /* Hueco a la derecha para la etiqueta y el botón de copiar: el código nunca empieza debajo. */
+  padding: 18px 96px 18px 20px;
   overflow-x: auto;
   font-family: var(--rk-font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--rk-fg);
   tab-size: 2;
+}
+@media (max-width: 640px) {
+  .code__lang {
+    display: none;
+  }
+  .code__pre {
+    padding-right: 52px;
+  }
 }
 </style>

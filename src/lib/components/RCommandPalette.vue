@@ -138,7 +138,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
               autocomplete="off"
               @keydown="onKeydown"
             />
-            <RKbd>Esc</RKbd>
+            <RKbd class="rk-cmd__esc">Esc</RKbd>
           </div>
           <div :id="`${id}-list`" ref="listEl" class="rk-cmd__list" role="listbox">
             <div v-for="[group, entries] in groups" :key="group" class="rk-cmd__group" role="group" :aria-label="group || undefined">
@@ -206,6 +206,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
   box-shadow: var(--rk-shadow-pop);
 }
 .rk-cmd__search {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -227,6 +228,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
 }
 .rk-cmd__input::placeholder {
   color: var(--rk-muted);
+}
+/* Placeholder largo en pantallas estrechas: puntos suspensivos, no un corte seco. */
+.rk-cmd__input {
+  text-overflow: ellipsis;
 }
 .rk-cmd__list {
   flex: 1;
@@ -250,9 +255,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
   align-items: center;
   gap: 12px;
   min-height: 46px;
-  padding: 0 10px;
+  /* Con descripción, la fila respira: no se pega a la de arriba ni a la de abajo. */
+  padding: 8px 10px;
   border-radius: var(--rk-radius);
   cursor: pointer;
+}
+.rk-cmd__item + .rk-cmd__item {
+  margin-top: 2px;
 }
 .rk-cmd__item--active {
   background: var(--rk-surface-2);
@@ -276,6 +285,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 .rk-cmd__label {
@@ -302,6 +312,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
   font-size: 0.9rem;
 }
 .rk-cmd__foot {
+  flex-shrink: 0;
   display: flex;
   gap: 18px;
   padding: 10px 16px;
@@ -331,6 +342,38 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey))
 .rk-cmd-leave-to .rk-cmd {
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
+}
+/* Móvil: panel con márgenes, campo de 16 px (iOS no hace zoom) y sin pistas de teclado. */
+@media (max-width: 640px) {
+  /* Panel flotante, no pantalla completa: se ve la página debajo (tocar fuera
+     cierra) y queda arriba, lejos del teclado del móvil. */
+  .rk-cmd-overlay {
+    padding: 64px 12px 12px;
+  }
+  .rk-cmd {
+    max-height: min(560px, 65dvh);
+    border-radius: 20px;
+  }
+  .rk-cmd__search {
+    height: 56px;
+    padding: 0 18px;
+  }
+  .rk-cmd__input {
+    font-size: 16px;
+  }
+  .rk-cmd__list {
+    padding: 8px 8px 10px;
+  }
+  .rk-cmd__item {
+    padding: 10px 10px;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .rk-cmd__esc,
+  .rk-cmd__foot,
+  .rk-cmd__enter {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rk-cmd-enter-from .rk-cmd,
