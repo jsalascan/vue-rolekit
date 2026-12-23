@@ -8,6 +8,7 @@ import DocsPager from './docs/DocsPager.vue'
 import DocsFooter from './docs/DocsFooter.vue'
 import { applyTheme, currentTheme, nextTheme } from './docs/theme'
 import { categories } from './docs/nav-data'
+import { viewTransitionActive } from './docs/view-transition'
 
 const route = useRoute()
 const router = useRouter()
@@ -62,7 +63,7 @@ const commands = computed<CommandItem[]>(() => [
     <div class="layout__main">
       <main id="contenido">
         <RouterView v-slot="{ Component }">
-          <Transition name="page">
+          <Transition name="page" :css="!viewTransitionActive">
             <component :is="Component" :key="route.path" />
           </Transition>
         </RouterView>
@@ -157,6 +158,56 @@ const commands = computed<CommandItem[]>(() => [
   }
   .page-enter-from {
     transform: none;
+  }
+}
+
+/* Portada <-> componentes: sale lo anterior, entra lo nuevo; la barra superior no
+   se mueve y el índice entra y sale por su lado. Ver docs/view-transition.ts. */
+.topbar {
+  view-transition-name: docs-topbar;
+}
+.layout__aside {
+  view-transition-name: docs-aside;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(docs-topbar) {
+  z-index: 1;
+}
+::view-transition-old(docs-topbar) {
+  display: none;
+}
+::view-transition-new(docs-topbar) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: vt-out 120ms var(--rk-ease) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 260ms var(--rk-ease) 60ms both;
+}
+::view-transition-old(docs-aside) {
+  animation: vt-out 140ms var(--rk-ease) both, vt-aside 140ms var(--rk-ease) reverse both;
+}
+::view-transition-new(docs-aside) {
+  animation: vt-in 260ms var(--rk-ease) 60ms both, vt-aside 260ms var(--rk-ease) 60ms both;
+}
+@keyframes vt-out {
+  to { opacity: 0; }
+}
+@keyframes vt-in {
+  from { opacity: 0; }
+}
+@keyframes vt-aside {
+  from { transform: translateX(-16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(docs-aside) {
+    animation: vt-out 140ms linear both;
+  }
+  ::view-transition-new(docs-aside) {
+    animation: vt-in 200ms linear both;
   }
 }
 </style>

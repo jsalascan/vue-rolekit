@@ -10,7 +10,7 @@ import { categories } from './nav-data'
       <RIcon name="home" :size="16" /> Introducción
     </RouterLink>
     <div v-for="cat in categories" :key="cat.name" class="sidebar__group">
-      <p class="sidebar__category">{{ cat.name }}</p>
+      <p class="sidebar__category"><RIcon :name="cat.icon" :size="14" /> {{ cat.name }}</p>
       <ul class="sidebar__list">
         <li v-for="item in cat.items" :key="item.id">
           <RouterLink :to="item.path" class="sidebar__link">
@@ -31,6 +31,9 @@ import { categories } from './nav-data'
   font-size: 0.9375rem;
 }
 .sidebar__category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 8px;
   padding-left: 12px;
   font-family: var(--rk-font-mono);
