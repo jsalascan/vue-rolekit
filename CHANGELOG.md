@@ -2,6 +2,18 @@
 
 Todos los cambios relevantes de vue-rolekit. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [SemVer](https://semver.org/lang/es/).
 
+## [2.1.1] - 2026-12-23
+
+Sin cambios en los componentes: solo documentación.
+
+### Documentación
+
+- Paso entre la portada y los componentes con fundido: el índice lateral ya no aparece ni desaparece de golpe.
+- Al cambiar de página se empieza arriba en el acto, sin desplazamiento animado desde la altura anterior.
+- Entrada escalonada de la portada, reducida a un fundido con `prefers-reduced-motion`.
+- Iconos en las categorías del índice lateral.
+- README sin el enlace «Ver en vivo», que llevaba a un componente suelto: los ejemplos en vivo están en la documentación.
+
 ## [2.1.0] - 2026-12-23
 
 ### Cambiado
@@ -54,6 +66,7 @@ Todos los cambios relevantes de vue-rolekit. El formato sigue [Keep a Changelog]
 
 - Estética de documento técnico y modo oscuro automático.
 
+[2.1.1]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.1
 [2.1.0]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.0
 [2.0.1]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.0.1
 [2.0.0]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.0.0

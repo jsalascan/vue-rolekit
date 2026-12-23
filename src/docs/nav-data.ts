@@ -74,7 +74,7 @@ export const categories: NavCategory[] = [
   },
   {
     name: 'Navegación',
-    icon: 'arrow-up-right',
+    icon: 'compass',
     items: [
       item('RTabs', 'Pestañas con indicador animado en tres estilos, iconos y contadores.', 'folder', { video: true }),
       item('RAccordion', 'Paneles plegables con altura animada, modo único y variantes.', 'plus'),

@@ -1,6 +1,6 @@
 {
   "name": "vue-rolekit",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "module",
   "description": "53 componentes Vue 3 accesibles y tipados con estilo propio y tema claro y oscuro · 53 accessible, typed Vue 3 UI components: select, date picker, table, command palette, toast, tree, color picker and more.",
   "keywords": [

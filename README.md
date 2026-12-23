@@ -11,7 +11,6 @@
 
 <p align="center">
   <a href="https://jsalascan.github.io/vue-rolekit/">Documentación</a> ·
-  <a href="https://jsalascan.github.io/vue-rolekit/r-command-palette">Ver en vivo</a> ·
   <a href="https://www.npmjs.com/package/vue-rolekit">npm</a> ·
   <a href="#novedades-en-20">Novedades en 2.0</a>
 </p>

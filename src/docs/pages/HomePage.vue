@@ -321,6 +321,37 @@ const themeCode = `:root {
   color: var(--rk-fg);
 }
 
+/* Entrada de la portada: el texto sube escalonado y el reel aparece a la vez.
+   Animación CSS para que funcione ya en el HTML pre-renderizado, sin esperar a Vue. */
+.hero__copy > *,
+.reel {
+  animation: hero-in 560ms var(--rk-ease) backwards;
+}
+.hero__copy > :nth-child(2) { animation-delay: 60ms; }
+.hero__copy > :nth-child(3) { animation-delay: 120ms; }
+.hero__copy > :nth-child(4) { animation-delay: 180ms; }
+.hero__copy > :nth-child(5) { animation-delay: 240ms; }
+.reel {
+  animation-name: hero-reel-in;
+  animation-duration: 700ms;
+  animation-delay: 120ms;
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes hero-reel-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy > *,
+  .reel {
+    animation: hero-fade 200ms linear backwards;
+  }
+}
+
 /* Reel */
 .reel {
   position: relative;
