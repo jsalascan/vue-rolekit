@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes de vue-rolekit. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [SemVer](https://semver.org/lang/es/).
 
+## [2.1.2] - 2027-01-01
+
+### Corregido
+
+- `RDatePicker`: RePág y AvPág desde los días 29, 30 o 31 ya no se saltan los meses más cortos. Desde el 31 de enero, AvPág lleva al último día de febrero y no a marzo.
+
 ## [2.1.1] - 2026-12-23
 
 Sin cambios en los componentes: solo documentación.
@@ -66,6 +72,7 @@ Sin cambios en los componentes: solo documentación.
 
 - Estética de documento técnico y modo oscuro automático.
 
+[2.1.2]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.2
 [2.1.1]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.1
 [2.1.0]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.1.0
 [2.0.1]: https://github.com/jsalascan/vue-rolekit/releases/tag/v2.0.1

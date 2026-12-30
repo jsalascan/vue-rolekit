@@ -74,6 +74,12 @@ const days = computed(() => {
   })
 })
 
+/** Mismo día en otro mes, o el último si ese mes es más corto (31 ene → 28 feb). */
+function addMonths(d: Date, delta: number) {
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + delta + 1, 0).getDate()
+  return new Date(d.getFullYear(), d.getMonth() + delta, Math.min(d.getDate(), lastDay))
+}
+
 function setView(d: Date) {
   const next = new Date(d.getFullYear(), d.getMonth(), 1)
   if (next.getTime() === view.value.getTime()) return
@@ -107,10 +113,10 @@ function focusCell() {
 
 function onGridKeydown(e: KeyboardEvent) {
   const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
-  const d = new Date(focusDate.value)
+  let d = new Date(focusDate.value)
   if (e.key in moves) d.setDate(d.getDate() + moves[e.key])
-  else if (e.key === 'PageUp') d.setMonth(d.getMonth() - 1)
-  else if (e.key === 'PageDown') d.setMonth(d.getMonth() + 1)
+  else if (e.key === 'PageUp') d = addMonths(d, -1)
+  else if (e.key === 'PageDown') d = addMonths(d, 1)
   else if (e.key === 'Home') d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
   else if (e.key === 'End') d.setDate(d.getDate() + (6 - ((d.getDay() + 6) % 7)))
   else return
