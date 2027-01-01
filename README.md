@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://jsalascan.github.io/vue-rolekit/">
-    <img src="https://raw.githubusercontent.com/jsalascan/vue-rolekit/main/public/og-image.png" alt="vue-rolekit: componentes Vue 3 que se notan" width="100%" />
+    <img src="https://raw.githubusercontent.com/jsalascan/vue-rolekit/main/public/og-image.png" alt="rolekit: 53 componentes para Vue 3, con árbol, tabla, calendario y deslizador en tema oscuro" width="100%" />
   </a>
 </p>
 
